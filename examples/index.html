@@ -987,14 +987,14 @@
                     });
 
                     // Close sidebar when clicking on a component link
-                    const navLinks = document.querySelectorAll('.nav-link');
-                    navLinks.forEach(link => {
-                        link.addEventListener('click', function () {
-                            if (window.innerWidth <= 900) {
-                                sidebar.classList.remove('mobile-visible');
-                            }
-                        });
-                    });
+                    (() => {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar?.addEventListener('click', e => {
+                if (e.target.closest('.nav-link') && window.innerWidth <= 900) {
+                    sidebar.classList.remove('mobile-visible');
+                }
+            });
+        })();
 
                     // Close sidebar when clicking outside
                     document.addEventListener('click', function (event) {
